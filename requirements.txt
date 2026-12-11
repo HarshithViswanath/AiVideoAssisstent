@@ -48,3 +48,4 @@ fastapi
 uvicorn
 python-multipart
 langchain_groq
+langchain_chroma
