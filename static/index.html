@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unfold · AI Video Assistant</title>
+<meta name="description" content="Fold any video into a summary, action items, decisions and a chat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage" aria-hidden="true"></div>
+<div id="bar"></div>
+
+<a class="logo" href="#" id="logo">
+  <svg viewBox="0 0 24 22"><path d="M1 21L11 1l10 20z" fill="#1D1B2E"/><path d="M9 21l8-16 7 16z" fill="#1D1B2E" opacity=".45"/></svg>
+  <span>unfold<br>video notes</span>
+</a>
+<button class="pill small" id="again" hidden>New video</button>
+
+<!-- HOME -->
+<section class="view on" id="home">
+  <h1>Fold any video<br>into notes</h1>
+  <p class="lead">Paste a YouTube link or upload a recording. You get a summary, action items, decisions, open questions and a chat that answers from the transcript.</p>
+  <form id="form">
+    <div class="field"><input id="src" placeholder="YouTube link or file path" aria-label="YouTube link or file path" autocomplete="off">
+      <label class="upl">Upload<input type="file" id="file" accept="audio/*,video/*" hidden></label></div>
+    <div class="row">
+      <div class="seg" role="radiogroup" aria-label="Language">
+        <button type="button" class="on" role="radio" aria-checked="true" data-l="english">English</button>
+        <button type="button" role="radio" aria-checked="false" data-l="hinglish">Hinglish</button>
+      </div>
+      <button class="pill" type="submit">Fold it <svg width="26" height="12" viewBox="0 0 26 12"><path d="M0 6h24M19 1l5 5-5 5" fill="none" stroke="#FAF6F0" stroke-width="1.6"/></svg></button>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+</section>
+
+<!-- PROCESSING -->
+<section class="view" id="proc">
+  <h2 id="step">Fetching the audio</h2>
+  <p class="lead">Long videos can take a few minutes. Keep this tab open.</p>
+  <p class="lead" id="clock">00:00</p>
+</section>
+
+<!-- RESULTS -->
+<section class="view" id="res">
+  <nav class="tabs" id="tabs"></nav>
+  <div class="panel">
+    <div id="doc">
+      <small id="kicker"></small>
+      <h2 id="vtitle"></h2>
+      <div class="body" id="body"></div>
+      <button class="pill small ghost" id="copy">Copy</button>
+    </div>
+    <div id="chatbox" hidden>
+      <small>Chat</small>
+      <h2>Ask about this video</h2>
+      <div id="log"></div>
+      <form id="cform"><input id="q" placeholder="Ask a question" autocomplete="off" required aria-label="Your question"><button class="pill small" type="submit">Send</button></form>
+    </div>
+  </div>
+</section>
+<script src="app.js"></script>
+</body>
+</html>
