@@ -81,62 +81,7 @@ AIVideoAssistant/
 
 ---
 
-## 🚀 Getting Started
 
-### Prerequisites
-
-- Python 3.10 or higher
-- [FFmpeg](https://ffmpeg.org/download.html) installed and added to your PATH
-- An API key for your LLM/embedding provider
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/AIVideoAssistant.git
-cd AIVideoAssistant
-```
-
-### 2. Create a virtual environment
-
-```bash
-python -m venv .venv
-
-# Windows
-.venv\Scripts\activate
-
-# macOS / Linux
-source .venv/bin/activate
-```
-
-### 3. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Configure environment variables
-
-Copy `.env.example` to `.env` and add your keys:
-
-```bash
-cp .env.example .env
-```
-
-```env
-GOOGLE_API_KEY=your_key_here
-```
-
-> Use the exact key names your code reads. **Never commit your `.env` file.**
-
-### 5. Run the app
-
-```bash
-python server.py
-```
-
-Then open **http://localhost:8000** in your browser (use the port shown in your terminal).
-
----
 
 ## 💡 How It Works
 
