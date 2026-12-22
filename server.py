@@ -31,6 +31,15 @@ def process(source: str = Form(""), language: str = Form("english"), file: Uploa
             shutil.copyfileobj(file.file, f)
     if not path:
         raise HTTPException(400, "Add a YouTube link or upload a file.")
+
+    # YouTube blocks Render's server, so allow links only outside Render
+    if path.startswith(("http://", "https://")) and os.getenv("RENDER"):
+        raise HTTPException(
+            400,
+            "YouTube links don't work on this hosted demo because YouTube "
+            "blocks the server. Please upload an audio or video file instead.",
+        )
+
     try:
         r = run_pipeline(path, language)
     except Exception as e:
