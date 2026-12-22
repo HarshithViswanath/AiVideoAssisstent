@@ -22,19 +22,19 @@ def load_model():
 
     global _model  
 
-    if _model is None: 
+    if _model is None:
         print(f"Loading Whisper model: {WHISPER_MODEL} ...")
         _model = whisper.load_model(WHISPER_MODEL) 
         print("Whisper model loaded.")
-    return _model 
+    return _model
 
 
 def transcribe_chunk_whisper(chunk_path: str) -> str:
 
-    model = load_model()  
+    model = load_model()
 
-    result = model.transcribe(chunk_path, task="transcribe")  
-    return result["text"]  
+    result = model.transcribe(chunk_path, task="transcribe")
+    return result["text"]
 
 
 def _send_to_sarvam(piece_path: str) -> str:
@@ -88,7 +88,6 @@ def transcribe_chunk_sarvam(chunk_path: str) -> str:
 
     return full_text.strip()
 
-   
 
 
 
@@ -105,19 +104,19 @@ def transcribe_chunk(chunk_path: str, language: str = "english") -> str:
 
 def transcribe_all(chunks: list, language: str = "english") -> str:
 
-    full_transcript = "" 
+    full_transcript = ""
 
     engine = "Sarvam AI" if language.lower() == "hinglish" else "Whisper"
     print(f"Using {engine} for transcription.")
 
-    for i, chunk in enumerate(chunks):  
+    for i, chunk in enumerate(chunks):
 
         print(f"Transcribing chunk {i + 1}/{len(chunks)}...")
 
-        text = transcribe_chunk(chunk, language=language)  
+        text = transcribe_chunk(chunk, language=language)
 
-        full_transcript += text + " "  
+        full_transcript += text + " "
 
     print("Transcription complete.")
 
-    return full_transcript.strip()  
+    return full_transcript.strip()
